@@ -4,6 +4,9 @@
             @if (session('success'))
                 <div class="rounded-lg border border-[#2EC4B6] bg-[#2EC4B6]/15 p-4 text-sm font-medium text-[#011627]">{{ session('success') }}</div>
             @endif
+            @if (session('error'))
+                <div role="alert" class="rounded-lg border border-[#E71D36] bg-[#E71D36]/10 p-4 text-sm font-medium text-[#E71D36]">{{ session('error') }}</div>
+            @endif
 
             <div class="rounded-xl border border-gray-200 bg-[#FDFFFC] p-6 shadow-sm">
                 <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

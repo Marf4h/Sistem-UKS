@@ -103,6 +103,11 @@ class SiswaController extends Controller
 
     public function destroy(Siswa $siswa)
     {
+        if ($siswa->kunjungan()->exists()) {
+            return redirect()->route('siswa.index')
+                ->with('error', 'Siswa tidak bisa dihapus karena masih tercatat dalam kunjungan UKS.');
+        }
+
         $siswa->delete();
 
         return redirect()->route('siswa.index')

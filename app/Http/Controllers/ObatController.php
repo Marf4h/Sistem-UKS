@@ -123,6 +123,11 @@ class ObatController extends Controller
 
     public function destroy(Obat $obat)
     {
+        if ($obat->kunjungan()->exists()) {
+            return redirect()->route('obat.index')
+                ->with('error', 'Obat tidak bisa dihapus karena masih digunakan dalam data kunjungan UKS.');
+        }
+
         if ($obat->gambar) {
             Storage::disk('public')->delete($obat->gambar);
         }
