@@ -61,7 +61,16 @@
                                         <span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $item->jumlah_stok <= 5 ? 'bg-[#E71D36]/15 text-[#E71D36]' : 'bg-[#2EC4B6]/20 text-[#011627]' }}">{{ $item->jumlah_stok }}</span>
                                     </td>
                                     <td class="border border-gray-300 px-4 py-3">{{ $item->satuan }}</td>
-                                    <td class="border border-gray-300 px-4 py-3">{{ $item->tanggal_kadaluarsa?->format('d M Y') }}</td>
+                                    <td class="border border-gray-300 px-4 py-3">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span>{{ $item->tanggal_kadaluarsa?->format('d M Y') }}</span>
+                                            @if ($item->tanggal_kadaluarsa?->lt(today()))
+                                                <span class="rounded-full bg-[#E71D36]/15 px-2 py-0.5 text-xs font-semibold text-[#E71D36]">Kedaluwarsa</span>
+                                            @elseif ($item->tanggal_kadaluarsa?->lte(today()->addDays(30)))
+                                                <span class="rounded-full bg-[#FF9F1C]/25 px-2 py-0.5 text-xs font-semibold text-[#7A4300]">Segera kedaluwarsa</span>
+                                            @endif
+                                        </div>
+                                    </td>
                                     <td class="border border-gray-300 px-4 py-3">
                                         <div class="flex justify-center gap-2">
                                             <a href="{{ route('obat.edit', $item) }}" class="rounded-md bg-[#FF9F1C] px-3 py-1 text-xs font-semibold text-[#011627]">Edit</a>
