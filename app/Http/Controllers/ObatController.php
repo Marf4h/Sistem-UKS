@@ -3,12 +3,55 @@
 namespace App\Http\Controllers;
 
 use App\Models\Obat;
+use App\Exports\ArrayExport;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ObatController extends Controller
 {
     public function index(Request $request)
+    {
+        $obat = $this->obatQuery($request)->latest()->paginate(10)->withQueryString();
+
+        $daftarKategori = Obat::select('kategori')
+            ->whereNotNull('kategori')
+            ->where('kategori', '!=', '')
+            ->distinct()
+            ->orderBy('kategori')
+            ->pluck('kategori');
+
+        return view('obat.index', compact('obat', 'daftarKategori'));
+    }
+
+    public function exportExcel(Request $request)
+    {
+        $rows = $this->obatQuery($request)->latest()->get()
+            ->map(fn (Obat $obat) => [
+                $obat->nama_obat,
+                $obat->kategori,
+                $obat->jumlah_stok,
+                $obat->satuan,
+                $obat->tanggal_kadaluarsa?->format('Y-m-d'),
+            ])->all();
+
+        return Excel::download(new ArrayExport(
+            ['Nama Obat', 'Kategori', 'Stok', 'Satuan', 'Tanggal Kedaluwarsa'],
+            $rows,
+        ), 'data-obat.xlsx');
+    }
+
+    public function exportPdf(Request $request)
+    {
+        $obat = $this->obatQuery($request)->latest()->get();
+
+        return Pdf::loadView('exports.obat', compact('obat'))
+            ->setPaper('a4', 'landscape')
+            ->download('data-obat.pdf');
+    }
+
+    private function obatQuery(Request $request)
     {
         $query = Obat::query();
 
@@ -20,16 +63,7 @@ class ObatController extends Controller
             $query->where('kategori', $request->kategori);
         }
 
-        $obat = $query->latest()->paginate(10)->withQueryString();
-
-        $daftarKategori = Obat::select('kategori')
-            ->whereNotNull('kategori')
-            ->where('kategori', '!=', '')
-            ->distinct()
-            ->orderBy('kategori')
-            ->pluck('kategori');
-
-        return view('obat.index', compact('obat', 'daftarKategori'));
+        return $query;
     }
 
     public function create()

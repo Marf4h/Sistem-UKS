@@ -5,12 +5,52 @@ namespace App\Http\Controllers;
 use App\Models\Kunjungan;
 use App\Models\Obat;
 use App\Models\Siswa;
+use App\Exports\ArrayExport;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class KunjunganController extends Controller
 {
     public function index(Request $request)
+    {
+        $kunjungan = $this->kunjunganQuery($request)
+            ->latest('tanggal_kunjungan')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('kunjungan.index', compact('kunjungan'));
+    }
+
+    public function exportExcel(Request $request)
+    {
+        $rows = $this->kunjunganQuery($request)->latest('tanggal_kunjungan')->get()
+            ->map(fn (Kunjungan $kunjungan) => [
+                $kunjungan->tanggal_kunjungan->format('Y-m-d H:i'),
+                $kunjungan->siswa?->nama,
+                $kunjungan->siswa?->kelas,
+                $kunjungan->keluhan,
+                $kunjungan->obat?->nama_obat,
+                $kunjungan->jumlah_obat,
+            ])->all();
+
+        return Excel::download(new ArrayExport(
+            ['Tanggal Kunjungan', 'Nama Siswa', 'Kelas', 'Keluhan', 'Obat', 'Jumlah Obat'],
+            $rows,
+        ), 'data-kunjungan.xlsx');
+    }
+
+    public function exportPdf(Request $request)
+    {
+        $kunjungan = $this->kunjunganQuery($request)->latest('tanggal_kunjungan')->get();
+
+        return Pdf::loadView('exports.kunjungan', compact('kunjungan'))
+            ->setPaper('a4', 'landscape')
+            ->download('data-kunjungan.pdf');
+    }
+
+    private function kunjunganQuery(Request $request)
     {
         $query = Kunjungan::with(['siswa', 'obat']);
 
@@ -29,9 +69,7 @@ class KunjunganController extends Controller
             $query->whereDate('tanggal_kunjungan',$request->tanggal);
         }
 
-        $kunjungan = $query->latest('tanggal_kunjungan')->paginate(10)->withQueryString();
-
-        return view('kunjungan.index', compact('kunjungan'));
+        return $query;
     }
 
     public function create()

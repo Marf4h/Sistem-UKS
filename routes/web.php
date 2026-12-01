@@ -35,6 +35,13 @@ Route::middleware('auth')->group(function () {
         ));
     })->name('dashboard');
 
+    Route::get('siswa/export/excel', [SiswaController::class, 'exportExcel'])->name('siswa.export.excel');
+    Route::get('siswa/export/pdf', [SiswaController::class, 'exportPdf'])->name('siswa.export.pdf');
+    Route::get('obat/export/excel', [ObatController::class, 'exportExcel'])->name('obat.export.excel');
+    Route::get('obat/export/pdf', [ObatController::class, 'exportPdf'])->name('obat.export.pdf');
+    Route::get('kunjungan/export/excel', [KunjunganController::class, 'exportExcel'])->name('kunjungan.export.excel');
+    Route::get('kunjungan/export/pdf', [KunjunganController::class, 'exportPdf'])->name('kunjungan.export.pdf');
+
     Route::resource('siswa', SiswaController::class);
     Route::resource('obat', ObatController::class);
     Route::resource('kunjungan', KunjunganController::class);
