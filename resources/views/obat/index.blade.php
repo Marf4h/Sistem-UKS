@@ -20,7 +20,6 @@
                             </select>
                             <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama obat"
                                 class="w-48 rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
-                            <button type="submit" class="rounded-lg bg-[#011627] px-4 py-2 text-sm font-medium text-[#FDFFFC]">Cari</button>
                         </form>
                         <a href="{{ route('obat.export.excel', request()->query()) }}" class="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-800">Export Excel</a>
                         <a href="{{ route('obat.export.pdf', request()->query()) }}" class="rounded-lg bg-[#E71D36] px-3 py-2 text-sm font-semibold text-white hover:brightness-95">Export PDF</a>

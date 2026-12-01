@@ -2,14 +2,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
-                <!-- Judul Teks -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="font-bold text-lg text-[#FDFFFC] tracking-tight">
                         Sistem <span class="text-[#2EC4B6]">UKS</span>
                     </a>
                 </div>
 
-                <!-- Navigation Links -->
                 <div class="hidden space-x-2 sm:-my-px sm:ms-8 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         Dashboard
@@ -26,7 +24,6 @@
                 </div>
             </div>
 
-            <!-- Dropdown User -->
             <div class="hidden sm:flex sm:items-center sm:ms-6 gap-3">
 
                 <x-dropdown align="right" width="48">
@@ -56,42 +53,6 @@
                     </x-slot>
                 </x-dropdown>
             </div>
-
-            <!-- Hamburger (Mobile) -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-[#FDFFFC] hover:text-[#2EC4B6] focus:outline-none transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden bg-[#011627] border-t border-white/10">
-        <div class="pt-2 pb-3 space-y-1 px-4">
-            <a href="{{ route('dashboard') }}" class="block py-2 text-sm font-medium {{ request()->routeIs('dashboard') ? 'text-[#2EC4B6]' : 'text-[#FDFFFC]/80' }}">Dashboard</a>
-            <a href="{{ route('kunjungan.index') }}" class="block py-2 text-sm font-medium {{ request()->routeIs('kunjungan.*') ? 'text-[#2EC4B6]' : 'text-[#FDFFFC]/80' }}">Kunjungan</a>
-            <a href="{{ route('siswa.index') }}" class="block py-2 text-sm font-medium {{ request()->routeIs('siswa.*') ? 'text-[#2EC4B6]' : 'text-[#FDFFFC]/80' }}">Data Siswa</a>
-            <a href="{{ route('obat.index') }}" class="block py-2 text-sm font-medium {{ request()->routeIs('obat.*') ? 'text-[#2EC4B6]' : 'text-[#FDFFFC]/80' }}">Data Obat</a>
-        </div>
-
-        <div class="pt-4 pb-3 border-t border-white/10 px-4">
-            <div class="flex items-center justify-between mb-3">
-                <div>
-                    <div class="font-medium text-base text-[#FDFFFC]">{{ Auth::user()->name }}</div>
-                    <div class="font-medium text-xs text-[#FDFFFC]/60">{{ Auth::user()->email }}</div>
-                </div>
-            </div>
-
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="w-full text-left py-2 text-sm font-semibold text-[#E71D36]">
-                    Log Out
-                </button>
-            </form>
         </div>
     </div>
 </nav>

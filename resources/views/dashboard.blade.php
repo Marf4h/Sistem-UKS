@@ -2,7 +2,6 @@
     <div class="py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
-            {{-- Kartu Statistik --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="bg-[#FDFFFC] p-6 rounded-xl shadow-sm border border-gray-200">
                     <p class="text-sm font-medium text-gray-500">Total Siswa</p>
@@ -25,9 +24,8 @@
                 </div>
             </div>
 
-            {{-- Kunjungan Terbaru & Stok Menipis --}}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {{-- Tabel Kunjungan Terbaru --}}
+
                 <div class="lg:col-span-2 bg-[#FDFFFC] rounded-xl shadow-sm border border-gray-200 p-6">
                     <div class="flex items-center justify-between mb-5">
                         <h3 class="font-bold text-lg text-[#011627]">Kunjungan Terbaru</h3>
@@ -75,7 +73,6 @@
                     </div>
                 </div>
 
-                {{-- Peringatan Stok Obat Menipis --}}
                 <div class="bg-[#FDFFFC] rounded-xl shadow-sm border border-gray-200 p-6">
                     <h3 class="font-bold text-lg text-[#011627] mb-5 flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-[#E71D36]"></span>
