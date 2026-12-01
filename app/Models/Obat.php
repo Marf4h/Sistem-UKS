@@ -14,9 +14,14 @@ class Obat extends Model
     protected $fillable = [
         'nama_obat',
         'kategori',
-        'stok',
+        'jumlah_stok',
         'satuan',
-        'gambar'
+        'gambar',
+        'tanggal_kadaluarsa',
+    ];
+
+    protected $casts = [
+        'tanggal_kadaluarsa' => 'date',
     ];
 
     public function kunjungan()

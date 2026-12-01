@@ -17,9 +17,9 @@ class KunjunganController extends Controller
         if ($request->filled('search')) {
             $search =$request->search;
             $query->where(function ($q) use ($search) {
-                $q->where('keluhan', 'like', "\%{$search}%")
+                $q->where('keluhan', 'like', "%{$search}%")
                   ->orWhereHas('siswa', function ($sq) use ($search) {
-                      $sq->where('nama', 'like', "\%{$search}%")
+                    $sq->where('nama', 'like', "%{$search}%")
                          ->orWhere('kelas', 'like', "%{$search}%");
                   });
             });
@@ -29,22 +29,32 @@ class KunjunganController extends Controller
             $query->whereDate('tanggal_kunjungan',$request->tanggal);
         }
 
-        $kunjungan =$query->latest('tanggal_kunjungan')->paginate(10)->withQueryString();
-        $siswas    = Siswa::orderBy('nama')->get();$obats     = Obat::orderBy('nama_obat')->get();
+        $kunjungan = $query->latest('tanggal_kunjungan')->paginate(10)->withQueryString();
 
-        return view('kunjungan.index', compact('kunjungan', 'siswas', 'obats'));
+        return view('kunjungan.index', compact('kunjungan'));
     }
 
     public function create()
     {
-        return redirect()->route('kunjungan.index', ['tambah' => 1]);
+        $siswas = Siswa::orderBy('nama')->get();
+        $obats = Obat::orderBy('nama_obat')->get();
+
+        return view('kunjungan.create', compact('siswas', 'obats'));
+    }
+
+    public function edit(Kunjungan $kunjungan)
+    {
+        $siswas = Siswa::orderBy('nama')->get();
+        $obats = Obat::orderBy('nama_obat')->get();
+
+        return view('kunjungan.edit', compact('kunjungan', 'siswas', 'obats'));
     }
 
     public function store(Request $request)
     {
-        $validated =$request->validate([
-            'siswa_id'          => 'required|exists:siswas,id',
-            'obat_id'           => 'required|exists:obats,id',
+        $validated = $request->validate([
+            'siswa_id'          => 'required|exists:siswa,id',
+            'obat_id'           => 'required|exists:obat,id',
             'tanggal_kunjungan' => 'required|date',
             'keluhan'           => 'required|string',
             'jumlah_obat'       => 'required|integer|min:1',
@@ -52,46 +62,47 @@ class KunjunganController extends Controller
 
         $obat = Obat::findOrFail($validated['obat_id']);
 
-        if ($obat->stok <$validated['jumlah_obat']) {
+        if ($obat->jumlah_stok < $validated['jumlah_obat']) {
             return back()
-                ->withErrors(['jumlah_obat' => "Stok {$obat->nama_obat} tidak mencukupi (tersisa {$obat->stok} {$obat->satuan})."])
+                ->withErrors(['jumlah_obat' => "Stok {$obat->nama_obat} tidak mencukupi (tersisa {$obat->jumlah_stok} {$obat->satuan})."])
                 ->withInput();
         }
 
-        DB::transaction(function () use ($validated,$obat) {
+        DB::transaction(function () use ($validated, $obat) {
             Kunjungan::create($validated);
-            $obat->decrement('stok',$validated['jumlah_obat']);
+            $obat->decrement('jumlah_stok', $validated['jumlah_obat']);
         });
 
         return redirect()->route('kunjungan.index')->with('success', 'Data kunjungan berhasil dicatat dan stok obat otomatis berkurang.');
     }
 
-    public function update(Request $request, Kunjungan$kunjungan)
+    public function update(Request $request, Kunjungan $kunjungan)
     {
-        $validated =$request->validate([
-            'siswa_id'          => 'required|exists:siswas,id',
-            'obat_id'           => 'required|exists:obats,id',
+        $validated = $request->validate([
+            'siswa_id'          => 'required|exists:siswa,id',
+            'obat_id'           => 'required|exists:obat,id',
             'tanggal_kunjungan' => 'required|date',
             'keluhan'           => 'required|string',
             'jumlah_obat'       => 'required|integer|min:1',
         ]);
 
-        $obatBaru = Obat::findOrFail($validated['obat_id']);$stokTersedia = ($obatBaru->id ===$kunjungan->obat_id)
-            ? $obatBaru->stok +$kunjungan->jumlah_obat
-            : $obatBaru->stok;
+        $obatBaru = Obat::findOrFail($validated['obat_id']);
+        $stokTersedia = ($obatBaru->id === $kunjungan->obat_id)
+            ? $obatBaru->jumlah_stok + $kunjungan->jumlah_obat
+            : $obatBaru->jumlah_stok;
 
-        if ($stokTersedia <$validated['jumlah_obat']) {
+        if ($stokTersedia < $validated['jumlah_obat']) {
             return back()
                 ->withErrors(['jumlah_obat' => "Stok {$obatBaru->nama_obat} tidak mencukupi (maksimal {$stokTersedia} {$obatBaru->satuan})."])
                 ->withInput();
         }
 
-        DB::transaction(function () use ($kunjungan, $validated,$obatBaru) {
+        DB::transaction(function () use ($kunjungan, $validated, $obatBaru) {
             if ($obatLama = Obat::find($kunjungan->obat_id)) {
-                $obatLama->increment('stok',$kunjungan->jumlah_obat);
+                $obatLama->increment('jumlah_stok', $kunjungan->jumlah_obat);
             }
 
-            $obatBaru->decrement('stok',$validated['jumlah_obat']);
+            $obatBaru->decrement('jumlah_stok', $validated['jumlah_obat']);
             $kunjungan->update($validated);
         });
 
@@ -102,7 +113,7 @@ class KunjunganController extends Controller
     {
         DB::transaction(function () use ($kunjungan) {
             if ($kunjungan->obat) {
-                $kunjungan->obat->increment('stok',$kunjungan->jumlah_obat);
+                $kunjungan->obat->increment('jumlah_stok', $kunjungan->jumlah_obat);
             }
             $kunjungan->delete();
         });

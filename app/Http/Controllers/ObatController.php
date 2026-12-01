@@ -45,7 +45,7 @@ class ObatController extends Controller
             'jumlah_stok' => 'required|integer|min:0',
             'satuan' => 'required|string|max:30',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'tanggal_kadaluarsa' => 'required|date|max:0',
+            'tanggal_kadaluarsa' => 'required|date',
         ]);
 
         if ($request->hasFile('gambar')) {
@@ -71,7 +71,7 @@ class ObatController extends Controller
             'jumlah_stok' => 'required|integer|min:0',
             'satuan' => 'required|string|max:30',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'tanggal_kadaluarsa' => 'required|date|max:0',
+            'tanggal_kadaluarsa' => 'required|date',
         ]);
 
         if ($request->hasFile('gambar')) {

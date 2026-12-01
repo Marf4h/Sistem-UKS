@@ -89,7 +89,7 @@
                                     <p class="text-xs text-gray-500">{{ $item->kategori }}</p>
                                 </div>
                                 <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-[#E71D36]/15 text-[#E71D36]">
-                                    Sisa {{ $item->stok }} {{ $item->satuan }}
+                                    Sisa {{ $item->jumlah_stok }} {{ $item->satuan }}
                                 </span>
                             </li>
                         @empty

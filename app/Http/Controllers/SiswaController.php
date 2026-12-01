@@ -8,19 +8,22 @@ use Illuminate\Http\Request;
 class SiswaController extends Controller
 {
     public function index(Request $request)
-        {
-            $siswa = Siswa::query()
-            ->when($request->search, function ($query, $search){
-                $query->where('nama', 'like', "%{$search}%")
-                      ->orWhere('kelas', 'like', "%{$search}%")
-                      ->orWhere('jurusan', 'like', "%{$search}%");
+    {
+        $siswa = Siswa::query()
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
+                    $query->where('nama', 'like', "%{$search}%")
+                        ->orWhere('kelas', 'like', "%{$search}%")
+                        ->orWhere('jurusan', 'like', "%{$search}%");
+                });
             })
             ->latest()
             ->paginate(10)
             ->withQueryString();
 
         return view('siswa.index', compact('siswa'));
-        }
+    }
 
     public function create()
     {
@@ -30,7 +33,7 @@ class SiswaController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama' => 'requred|string|max:100',
+            'nama' => 'required|string|max:100',
             'kelas' => 'required|string|max:15',
             'jurusan' => 'required|string|max:25',
             'jenis_kelamin' => 'required|in:L,P',
@@ -51,7 +54,7 @@ class SiswaController extends Controller
     public function update(Request $request, Siswa $siswa)
     {
         $validated = $request->validate([
-            'nama' => 'requred|string|max:100',
+            'nama' => 'required|string|max:100',
             'kelas' => 'required|string|max:15',
             'jurusan' => 'required|string|max:25',
             'jenis_kelamin' => 'required|in:L,P',
