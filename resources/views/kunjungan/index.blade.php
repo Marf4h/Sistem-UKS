@@ -60,21 +60,9 @@
                             <input type="date" name="tanggal" value="{{ request('tanggal') }}"
                                 onchange="this.form.submit()"
                                 class="rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
-
                             <input type="text" name="search" value="{{ request('search') }}"
                                 placeholder="Cari siswa / keluhan..."
                                 class="rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6] w-52">
-
-                            <button type="submit"
-                                class="px-3.5 py-2 bg-[#011627] text-[#FDFFFC] text-sm font-medium rounded-lg hover:opacity-90 transition">
-                                Cari
-                            </button>
-
-                            @if (request('search') || request('tanggal'))
-                                <a href="{{ route('kunjungan.index') }}" class="text-sm text-gray-500 hover:text-[#E71D36]">
-                                    Reset
-                                </a>
-                            @endif
                         </form>
 
                         {{-- Tombol Catat Kunjungan (Admin & User Petugas Piket) --}}
@@ -95,9 +83,7 @@
                                 <th class="px-4 py-3 border border-gray-600">Siswa</th>
                                 <th class="px-4 py-3 border border-gray-600">Keluhan &amp; Tindakan</th>
                                 <th class="px-4 py-3 border border-gray-600">Obat Diberikan</th>
-                                @if (auth()->user()->role === 'admin')
                                     <th class="px-4 py-3 border border-gray-600 text-center w-40">Aksi</th>
-                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -126,7 +112,6 @@
                                             {{ $item->obat->nama_obat ?? '-' }} ({{ $item->jumlah_obat }} {{ $item->obat->satuan ?? '' }})
                                         </span>
                                     </td>
-                                    @if (auth()->user()->role === 'admin')
                                         <td class="px-4 py-3 border border-gray-300 text-center">
                                             <div class="flex items-center justify-center gap-2">
                                                 <button type="button"
@@ -150,11 +135,10 @@
                                                 </form>
                                             </div>
                                         </td>
-                                    @endif
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="{{ auth()->user()->role === 'admin' ? 6 : 5 }}"
+                                    <td colspan="6"
                                         class="px-4 py-8 text-center text-gray-400 border border-gray-300">
                                         Belum ada data kunjungan UKS.
                                     </td>

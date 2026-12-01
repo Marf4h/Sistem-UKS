@@ -1,7 +1,4 @@
 <x-app-layout>
-    @php
-        $daftarKategori = ['Tablet', 'Sirup', 'Kapsul', 'Salep', 'P3K', 'Lainnya'];
-    @endphp
     <div class="py-10" x-data="{
         showAdd: false,
         showEdit: false,
@@ -64,26 +61,13 @@
                             <input type="text" name="search" value="{{ request('search') }}"
                                 placeholder="Cari nama obat..."
                                 class="rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6] w-52">
-
-                            <button type="submit"
-                                class="px-3.5 py-2 bg-[#011627] text-[#FDFFFC] text-sm font-medium rounded-lg hover:opacity-90 transition">
-                                Cari
-                            </button>
-
-                            @if (request('search') || request('kategori'))
-                                <a href="{{ route('obat.index') }}" class="text-sm text-gray-500 hover:text-[#E71D36]">
-                                    Reset
-                                </a>
-                            @endif
                         </form>
 
                         {{-- Tombol Tambah (Khusus Admin) --}}
-                        @if (auth()->user()->role === 'admin')
                             <button @click="showAdd = true" type="button"
                                 class="px-4 py-2 bg-[#2EC4B6] text-[#011627] text-sm font-semibold rounded-lg hover:brightness-95 transition">
                                 + Tambah Obat
                             </button>
-                        @endif
                     </div>
                 </div>
 
@@ -98,9 +82,7 @@
                                 <th class="px-4 py-3 border border-gray-600">Kategori</th>
                                 <th class="px-4 py-3 border border-gray-600 text-center">Stok</th>
                                 <th class="px-4 py-3 border border-gray-600">Satuan</th>
-                                @if(auth()->user()->role === 'admin')
                                     <th class="px-4 py-3 border border-gray-600 text-center w-40">Aksi</th>
-                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -135,7 +117,6 @@
                                     <td class="px-4 py-3 border border-gray-300">
                                         {{ $item->satuan }}
                                     </td>
-                                    @if(auth()->user()->role === 'admin')
                                         <td class="px-4 py-3 border border-gray-300 text-center">
                                             <div class="flex items-center justify-center gap-2">
                                                 <button type="button"
@@ -155,11 +136,10 @@
                                                 </form>
                                             </div>
                                         </td>
-                                    @endif
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="{{ auth()->user()->role === 'admin' ? 7 : 6 }}"
+                                    <td colspan="7"
                                         class="px-4 py-8 text-center text-gray-400 border border-gray-300">
                                         Data obat tidak ditemukan.
                                     </td>
@@ -197,12 +177,9 @@
 
                     <div>
                         <label class="block text-sm font-medium text-[#011627] mb-1">Kategori</label>
-                        <select name="kategori" required
+                        <input type="text" name="kategori" list="list-kategori" value="{{ old('kategori') }}" required
+                            placeholder="Pilih atau ketik kategori baru..."
                             class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
-                            @foreach(['Tablet', 'Sirup', 'Kapsul', 'Salep', 'P3K', 'Lainnya'] as $kat)
-                                <option value="{{ $kat }}" {{ old('kategori') === $kat ? 'selected' : '' }}>{{ $kat }}</option>
-                            @endforeach
-                        </select>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
@@ -261,12 +238,9 @@
 
                     <div>
                         <label class="block text-sm font-medium text-[#011627] mb-1">Kategori</label>
-                        <select name="kategori" x-model="editData.kategori" required
+                        <input type="text" name="kategori" list="list-kategori" x-model="editData.kategori" required
+                            placeholder="Pilih atau ketik kategori baru..."
                             class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
-                            @foreach(['Tablet', 'Sirup', 'Kapsul', 'Salep', 'P3K', 'Lainnya'] as $kat)
-                                <option value="{{ $kat }}">{{ $kat }}</option>
-                            @endforeach
-                        </select>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
@@ -304,4 +278,9 @@
         </div>
 
     </div>
+    <datalist id="list-kategori">
+        @foreach ($daftarKategori as $kat)
+            <option value="{{ $kat }}">
+        @endforeach
+    </datalist>
 </x-app-layout>

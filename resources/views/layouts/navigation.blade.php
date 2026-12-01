@@ -84,9 +84,6 @@
                     <div class="font-medium text-base text-[#FDFFFC]">{{ Auth::user()->name }}</div>
                     <div class="font-medium text-xs text-[#FDFFFC]/60">{{ Auth::user()->email }}</div>
                 </div>
-                <span class="px-2.5 py-1 text-xs font-bold rounded-full {{ auth()->user()->role === 'admin' ? 'bg-[#FF9F1C] text-[#011627]' : 'bg-[#2EC4B6] text-[#011627]' }}">
-                    {{ strtoupper(auth()->user()->role) }}
-                </span>
             </div>
 
             <form method="POST" action="{{ route('logout') }}">

@@ -9,20 +9,28 @@ use Illuminate\Support\Facades\Storage;
 class ObatController extends Controller
 {
     public function index(Request $request)
-        {
-            $obat = Obat::query()
-            ->when($request->search, function ($query, $search) {
-                $query->where('nama_obat', 'like', "%{$search}%");
-            })
-            ->when($request->kategori, function ($query, $kategori) {
-                $query->where('kategori', $kategori);
-            })
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
+    {
+        $query = Obat::query();
 
-        return view('obat.index', compact('obat'));
+        if ($request->filled('search')) {
+            $query->where('nama_obat', 'like', '%' . $request->search . '%');
         }
+
+        if ($request->filled('kategori')) {
+            $query->where('kategori', $request->kategori);
+        }
+
+        $obat = $query->latest()->paginate(10)->withQueryString();
+
+        $daftarKategori = Obat::select('kategori')
+            ->whereNotNull('kategori')
+            ->where('kategori', '!=', '')
+            ->distinct()
+            ->orderBy('kategori')
+            ->pluck('kategori');
+
+        return view('obat.index', compact('obat', 'daftarKategori'));
+    }
 
     public function create()
     {

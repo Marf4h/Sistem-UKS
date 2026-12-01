@@ -49,26 +49,15 @@
                         {{-- Form Pencarian --}}
                         <form method="GET" action="{{ route('siswa.index') }}" class="flex items-center gap-2">
                             <input type="text" name="search" value="{{ request('search') }}"
-                                placeholder="Cari NIS / Nama / Kelas..."
+                                placeholder="Cari nama / kelas / jurusan..."
                                 class="rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6] w-56">
-                            <button type="submit"
-                                class="px-3.5 py-2 bg-[#011627] text-[#FDFFFC] text-sm font-medium rounded-lg hover:opacity-90 transition">
-                                Cari
-                            </button>
-                            @if(request('search'))
-                                <a href="{{ route('siswa.index') }}" class="text-sm text-gray-500 hover:text-[#E71D36]">
-                                    Reset
-                                </a>
-                            @endif
                         </form>
 
                         {{-- Tombol Tambah (Khusus Admin) --}}
-                        @if(auth()->user()->role === 'admin')
                             <button @click="showAdd = true" type="button"
                                 class="px-4 py-2 bg-[#2EC4B6] text-[#011627] text-sm font-semibold rounded-lg hover:brightness-95 transition">
                                 + Tambah Siswa
                             </button>
-                        @endif
                     </div>
                 </div>
 
@@ -78,13 +67,11 @@
                         <thead class="text-xs uppercase bg-[#011627] text-[#FDFFFC]">
                             <tr>
                                 <th class="px-4 py-3 border border-gray-600 w-12 text-center">No</th>
-                                <th class="px-4 py-3 border border-gray-600">NIS</th>
                                 <th class="px-4 py-3 border border-gray-600">Nama Lengkap</th>
                                 <th class="px-4 py-3 border border-gray-600">Kelas</th>
+                                <th class="px-4 py-3 border border-gray-600">Jurusan</th>
                                 <th class="px-4 py-3 border border-gray-600 text-center">Jenis Kelamin</th>
-                                @if(auth()->user()->role === 'admin')
                                     <th class="px-4 py-3 border border-gray-600 text-center w-40">Aksi</th>
-                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -94,20 +81,19 @@
                                         {{ $siswa->firstItem() + $index }}
                                     </td>
                                     <td class="px-4 py-3 border border-gray-300 font-mono text-xs">
-                                        {{ $item->nis }}
-                                    </td>
-                                    <td class="px-4 py-3 border border-gray-300 font-semibold">
                                         {{ $item->nama }}
                                     </td>
-                                    <td class="px-4 py-3 border border-gray-300">
+                                    <td class="px-4 py-3 border border-gray-300 font-semibold">
                                         {{ $item->kelas }}
+                                    </td>
+                                    <td class="px-4 py-3 border border-gray-300">
+                                        {{ $item->jurusan }}
                                     </td>
                                     <td class="px-4 py-3 border border-gray-300 text-center">
                                         <span class="px-2.5 py-1 text-xs font-semibold rounded-full {{ $item->jenis_kelamin === 'L' ? 'bg-[#011627]/10 text-[#011627]' : 'bg-[#FF9F1C]/20 text-[#011627]' }}">
                                             {{ $item->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}
                                         </span>
                                     </td>
-                                    @if(auth()->user()->role === 'admin')
                                         <td class="px-4 py-3 border border-gray-300 text-center">
                                             <div class="flex items-center justify-center gap-2">
                                                 <button type="button"
@@ -127,11 +113,10 @@
                                                 </form>
                                             </div>
                                         </td>
-                                    @endif
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="{{ auth()->user()->role === 'admin' ? 6 : 5 }}"
+                                    <td colspan="6"
                                         class="px-4 py-8 text-center text-gray-400 border border-gray-300">
                                         Data siswa tidak ditemukan.
                                     </td>
@@ -161,17 +146,10 @@
                 <form action="{{ route('siswa.store') }}" method="POST" class="p-6 space-y-4">
                     @csrf
                     <div>
-                        <label class="block text-sm font-medium text-[#011627] mb-1">NIS</label>
-                        <input type="text" name="nis" value="{{ old('nis') }}" required
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]"
-                            placeholder="Contoh: 2024004">
-                    </div>
-
-                    <div>
                         <label class="block text-sm font-medium text-[#011627] mb-1">Nama Lengkap</label>
                         <input type="text" name="nama" value="{{ old('nama') }}" required
                             class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]"
-                            placeholder="Nama lengkap siswa">
+                            placeholder="Nama Lengkap Siswa">
                     </div>
 
                     <div>
@@ -179,6 +157,13 @@
                         <input type="text" name="kelas" value="{{ old('kelas') }}" required
                             class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]"
                             placeholder="Contoh: XI PPLG 1">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-[#011627] mb-1">Jurusan</label>
+                        <input type="text" name="jurusan" value="{{ old('jurusan') }}" required
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]"
+                            placeholder="Contoh: PPLG">
                     </div>
 
                     <div>
@@ -218,12 +203,6 @@
                     @csrf
                     @method('PUT')
                     <div>
-                        <label class="block text-sm font-medium text-[#011627] mb-1">NIS</label>
-                        <input type="text" name="nis" x-model="editData.nis" required
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
-                    </div>
-
-                    <div>
                         <label class="block text-sm font-medium text-[#011627] mb-1">Nama Lengkap</label>
                         <input type="text" name="nama" x-model="editData.nama" required
                             class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
@@ -232,6 +211,12 @@
                     <div>
                         <label class="block text-sm font-medium text-[#011627] mb-1">Kelas</label>
                         <input type="text" name="kelas" x-model="editData.kelas" required
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-[#011627] mb-1">Jurusan</label>
+                        <input type="text" name="jurusan" x-model="editData.jurusan" required
                             class="w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
                     </div>
 
