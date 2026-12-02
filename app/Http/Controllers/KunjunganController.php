@@ -74,18 +74,18 @@ class KunjunganController extends Controller
 
     public function create()
     {
-        $siswas = Siswa::orderBy('nama')->get();
-        $obats = Obat::orderBy('nama_obat')->get();
+        $siswa = Siswa::orderBy('nama')->get();
+        $obat = Obat::orderBy('nama_obat')->get();
 
-        return view('kunjungan.create', compact('siswas', 'obats'));
+        return view('kunjungan.create', compact('siswa', 'obat'));
     }
 
     public function edit(Kunjungan $kunjungan)
     {
-        $siswas = Siswa::orderBy('nama')->get();
-        $obats = Obat::orderBy('nama_obat')->get();
+        $siswa = Siswa::orderBy('nama')->get();
+        $obat = Obat::orderBy('nama_obat')->get();
 
-        return view('kunjungan.edit', compact('kunjungan', 'siswas', 'obats'));
+        return view('kunjungan.edit', compact('kunjungan', 'siswa', 'obat'));
     }
 
     public function store(Request $request)

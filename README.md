@@ -1,141 +1,66 @@
-# Sistem Manajemen UKS (Unit Kesehatan Sekolah)
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Aplikasi web berbasis **Laravel 12** untuk mengelola operasional Unit Kesehatan Sekolah (UKS), mencakup pendataan siswa, inventaris obat & perlengkapan P3K, serta pencatatan riwayat kunjungan siswa dengan pengurangan stok obat otomatis.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
----
+## About Laravel
 
-## Fitur Utama
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-### 1. Autentikasi
-- Login, Logout, dan pengaturan profil pengguna berbasis Laravel Breeze dengan antarmuka kustom bertema Sistem UKS.
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-### 2. Dashboard Ringkasan
-- **Kartu Statistik:** Menampilkan Total Siswa, Jenis Obat & P3K, Total Kunjungan, dan Kunjungan Hari Ini.
-- **Tabel Kunjungan Terbaru:** Menampilkan daftar kunjungan terkini lengkap dengan tombol pintas catat kunjungan.
-- **Peringatan Stok Menipis:** Menampilkan daftar obat dengan stok $\le 5$ secara otomatis.
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-### 3. Manajemen Data Siswa (CRUD)
-- Tambah, Edit, dan Hapus data siswa (NIS, Nama Lengkap, Kelas, Jenis Kelamin) menggunakan modal interaktif.
-- Pencarian data berdasarkan NIS, nama, atau kelas.
-- Pagination otomatis.
+## Learning Laravel
 
-### 4. Manajemen Data Obat & P3K (CRUD)
-- Tambah, Edit, dan Hapus data obat (Nama Obat, Kategori, Stok, Satuan, Gambar).
-- **Upload Gambar Obat** dengan preview langsung di tabel.
-- **Filter Kategori Dinamis:** Daftar kategori pada filter dan saran input (`datalist`) otomatis menyesuaikan data kategori yang tersimpan di database.
-- **Pencarian** berdasarkan nama obat serta indikator warna merah untuk stok menipis ($\le 5$).
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-### 5. Manajemen Kunjungan UKS (CRUD)
-- Pencatatan kunjungan siswa lengkap dengan waktu kunjungan, keluhan, tindakan, serta obat dan jumlah yang diberikan.
-- **Integrasi Stok Otomatis:**
-  - Stok obat otomatis berkurang saat kunjungan baru dicatat (dengan validasi kecukupan stok).
-  - Stok obat otomatis menyesuaikan jika data kunjungan atau jumlah obat diubah.
-  - Stok obat otomatis dikembalikan jika data kunjungan dihapus.
-- Pencarian berdasarkan nama siswa, kelas, keluhan, atau tindakan, serta filter berdasarkan tanggal kunjungan.
+You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
 
----
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Teknologi yang Digunakan
+## Laravel Sponsors
 
-- **Backend:** PHP 8.3+, Laravel 12
-- **Frontend:** Blade Template, Tailwind CSS, Alpine.js, Vite
-- **Autentikasi:** Laravel Breeze
-- **Database:** MySQL
-- **Environment Lokal:** Laragon
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
----
+### Premium Partners
 
-## Palet Warna UI
+- **[Vehikl](https://vehikl.com/)**
+- **[Tighten Co.](https://tighten.co)**
+- **[WebReinvent](https://webreinvent.com/)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
+- **[Cyber-Duck](https://cyber-duck.co.uk)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Jump24](https://jump24.co.uk)**
+- **[Redberry](https://redberry.international/laravel/)**
+- **[Active Logic](https://activelogic.com)**
+- **[byte5](https://byte5.de)**
+- **[OP.GG](https://op.gg)**
 
-| Nama Warna | Kode Hex | Penggunaan |
-| :--- | :--- | :--- |
-| **Ink Black** | `#011627` | Navbar, teks utama, header tabel, tombol filter/cari |
-| **Porcelain** | `#FDFFFC` | Latar belakang card, teks di atas elemen gelap |
-| **Light Sea Green** | `#2EC4B6` | Aksen utama, tab aktif, tombol Tambah & Simpan |
-| **Amber Glow** | `#FF9F1C` | Tombol Edit & Update |
-| **Punch Red** | `#E71D36` | Tombol Hapus, peringatan stok menipis, pesan error |
+## Contributing
 
----
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Struktur Database
+## Code of Conduct
 
-- **`users`** — Menyimpan data akun pengguna aplikasi.
-- **`siswa`** — Menyimpan data master siswa (`nis`, `nama`, `kelas`, `jenis_kelamin`).
-- **`obat`** — Menyimpan data inventaris obat & P3K (`nama_obat`, `kategori`, `stok`, `satuan`, `gambar`).
-- **`kunjungan`** — Menyimpan riwayat kunjungan siswa dengan relasi ke `siswa` dan `obat` (`siswa_id`, `obat_id`, `tanggal_kunjungan`, `keluhan`, `jumlah_obat`, `tindakan`).
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
----
+## Security Vulnerabilities
 
-## Prasyarat
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-Pastikan perangkat sudah terinstal:
-- PHP >= 8.2
-- Composer
-- Node.js & NPM
-- MySQL (Laragon / XAMPP)
+## License
 
----
-
-## Cara Instalasi
-
-1. **Clone atau ekstrak proyek** ke direktori web server lokal (misalnya `C:\laragon\www\uks_app`), lalu masuk ke folder proyek:
-   ```bash
-   cd uks_app
-   ```
-
-2. **Instal dependensi PHP dan JavaScript:**
-   ```bash
-   composer install
-   npm install
-   ```
-
-3. **Salin file konfigurasi `.env` dan generate application key:**
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
-
-4. **Konfigurasi database di file `.env`:**
-   Buat database kosong di MySQL (misal `uks_pplg` atau `db_uks`), lalu sesuaikan pengaturannya di `.env`:
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=uks_pplg
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-   *(Sesuaikan `DB_PORT` jika MySQL lokal menggunakan port khusus, misalnya `3326`.)*
-
-5. **Jalankan migrasi dan seeder database:**
-   ```bash
-   php artisan migrate --seed
-   ```
-
-6. **Buat symbolic link storage** agar gambar obat yang di-upload dapat tampil:
-   ```bash
-   php artisan storage:link
-   ```
-
-7. **Jalankan server pengembangan** (buka 2 terminal terpisah):
-   ```bash
-   # Terminal 1 - Server Laravel
-   php artisan serve
-
-   # Terminal 2 - Vite (compile aset Tailwind CSS & JS)
-   npm run dev
-   ```
-
-8. **Akses aplikasi** melalui browser di:
-   ```text
-   [http://127.0.0.1:8000](http://127.0.0.1:8000)
-   ```
-
----
-
-## Akun Default (Seeder)
-
-Jika menggunakan data seeder bawaan, silakan login dengan akun berikut (atau sesuaikan dengan isi `database/seeders/DatabaseSeeder.php`):
-
-- **Email:** `admin@uks.test`
-- **Password:** `password`
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -9,7 +9,7 @@
     <select id="siswa_id" name="siswa_id" required
         class="mt-1 w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
         <option value="">Pilih siswa</option>
-        @foreach ($siswas as $siswaOption)
+        @foreach ($siswa as $siswaOption)
             <option value="{{ $siswaOption->id }}" @selected((string) old('siswa_id', $kunjungan->siswa_id ?? '') === (string) $siswaOption->id)>
                 {{ $siswaOption->nama }} ({{ $siswaOption->kelas }})
             </option>
@@ -40,7 +40,7 @@
         <select id="obat_id" name="obat_id" required
             class="mt-1 w-full rounded-lg border-gray-300 text-sm focus:border-[#2EC4B6] focus:ring-[#2EC4B6]">
             <option value="">Pilih obat</option>
-            @foreach ($obats as $obatOption)
+            @foreach ($obat as $obatOption)
                 <option value="{{ $obatOption->id }}" @selected((string) old('obat_id', $kunjungan->obat_id ?? '') === (string) $obatOption->id)>
                     {{ $obatOption->nama_obat }} (stok {{ $obatOption->jumlah_stok }} {{ $obatOption->satuan }})
                 </option>
